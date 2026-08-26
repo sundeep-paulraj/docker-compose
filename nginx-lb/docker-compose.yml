@@ -1,9 +1,10 @@
-version: "3.9"
 services:
   app1:
     build: app1/.
     ports:
       - "5000:5000"
+    depends_on:
+      - redis
 
   app2:
     build: app2/.
@@ -21,7 +22,9 @@ services:
       - MYSQL_ROOT_PASSWORD=root
     ports:
       - 6603:3306
-    
+    volumes:
+      - percona_data:/var/lib/mysql
+
   lb:
     build: lb/.
     depends_on:
@@ -31,3 +34,6 @@ services:
       - redis
     ports:
       - 80:80
+
+volumes:
+  percona_data:
